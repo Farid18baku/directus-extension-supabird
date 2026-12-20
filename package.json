@@ -1,0 +1,73 @@
+{
+  "name": "directus-extension-supabird",
+  "version": "1.0.0",
+  "description": "SupaBird operation for Directus Flows: save drafts, schedule posts, generate ideas and list posts on X, LinkedIn, Threads, Bluesky, Instagram, TikTok and Facebook Pages.",
+  "icon": "extension",
+  "license": "MIT",
+  "author": "Farid Sukurov <farid@supabird.io> (https://supabird.io)",
+  "homepage": "https://github.com/Farid18baku/directus-extension-supabird#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Farid18baku/directus-extension-supabird.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Farid18baku/directus-extension-supabird/issues"
+  },
+  "keywords": [
+    "directus",
+    "directus-extension",
+    "directus-custom-operation",
+    "supabird",
+    "social-media",
+    "scheduling",
+    "linkedin",
+    "bluesky",
+    "threads",
+    "x"
+  ],
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "directus:extension": {
+    "type": "operation",
+    "path": {
+      "app": "dist/app.js",
+      "api": "dist/api.js"
+    },
+    "source": {
+      "app": "src/app.ts",
+      "api": "src/api.ts"
+    },
+    "host": "^11.0.0 || ^12.0.0",
+    "sandbox": {
+      "enabled": true,
+      "requestedScopes": {
+        "request": {
+          "urls": [
+            "https://api.supabird.io/*"
+          ],
+          "methods": [
+            "GET",
+            "POST"
+          ]
+        },
+        "sleep": {}
+      }
+    }
+  },
+  "scripts": {
+    "build": "directus-extension build",
+    "dev": "directus-extension build -w --no-minify",
+    "link": "directus-extension link",
+    "test": "vitest run",
+    "test:live": "tsx test/live_check.ts"
+  },
+  "devDependencies": {
+    "@directus/extensions-sdk": "^18.1.2",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
