@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { run } from '../src/run';
 
-const key = readFileSync(process.env['SUPABIRD_KEY_FILE'] ?? resolve(__dirname, '../../../_shared/secrets/supabird-test-api-key.txt'), 'utf8').trim();
+const key = readFileSync(process.env['SUPABIRD_KEY_FILE'] ?? resolve(import.meta.dirname, '../../../_shared/secrets/supabird-test-api-key.txt'), 'utf8').trim();
 // Same shape as the sandbox's request(): { status, data }.
 const request = async (url: string, o: any = {}) => {
 	const res = await fetch(url, { method: o.method, headers: o.headers, body: o.body !== undefined ? JSON.stringify(o.body) : undefined });
