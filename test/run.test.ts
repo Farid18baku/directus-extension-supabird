@@ -90,6 +90,8 @@ describe('supabird operation', () => {
 		await run({ api_key: 'k', action: 'list_posts', list_kind: 'drafts', limit: 5, social_set: 'b', cursor: 'c' }, d);
 		expect(d.calls[0]!.url).toBe('https://api.supabird.io/v1/drafts?limit=5&social_set=b&cursor=c');
 		await run({ api_key: 'k', action: 'list_posts' }, d);
+		await run({ api_key: 'k', action: 'list_posts', list_kind: 'published', limit: 100 }, d);
+		expect(d.calls[2]!.url).toBe('https://api.supabird.io/v1/posts/published?limit=25');
 		expect(d.calls[1]!.url).toBe('https://api.supabird.io/v1/posts/scheduled?limit=20');
 	});
 

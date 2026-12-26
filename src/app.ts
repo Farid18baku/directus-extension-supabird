@@ -113,7 +113,7 @@ export default defineOperationApp({
 			name: 'Limit',
 			type: 'integer',
 			schema: { default_value: 20 },
-			meta: { width: 'half', interface: 'input', conditions: only('list_posts') },
+			meta: { width: 'half', interface: 'input', conditions: only('list_posts'), note: 'Posts per page: up to 100 scheduled, 25 published, 50 drafts or saved.' },
 		},
 		{
 			field: 'social_set',

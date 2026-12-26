@@ -33,6 +33,8 @@ const LISTS: Record<string, string> = {
 	drafts: '/v1/drafts',
 	saved: '/v1/saved-posts',
 };
+// The most items the API returns per page; a higher limit is answered with an error.
+const MAX_LIMIT: Record<string, number> = { scheduled: 100, published: 25, drafts: 50, saved: 50 };
 
 const HTTP_HINTS: Record<number, [string, string]> = {
 	400: ['invalid_request', 'SupaBird rejected the request (400). Check the options.'],
@@ -174,7 +176,7 @@ export async function run(options: Options, deps: Deps): Promise<unknown> {
 			const kind = options.list_kind ?? 'scheduled';
 			const path = LISTS[kind];
 			if (!path) throw new SupaBirdError(400, 'invalid_list', `Unknown list: ${kind}`);
-			const res = await call('GET', path, undefined, { limit: Number(options.limit) || 20, social_set: options.social_set, cursor: options.cursor });
+			const res = await call('GET', path, undefined, { limit: Math.min(Number(options.limit) || 20, MAX_LIMIT[kind] ?? 20), social_set: options.social_set, cursor: options.cursor });
 			return res.data;
 		}
 

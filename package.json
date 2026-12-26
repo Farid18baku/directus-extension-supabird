@@ -1,6 +1,6 @@
 {
   "name": "directus-extension-supabird",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "SupaBird operation for Directus Flows: save drafts, schedule posts, generate ideas and list posts on X, LinkedIn, Threads, Bluesky, Instagram, TikTok and Facebook Pages.",
   "icon": "extension",
   "license": "MIT",
