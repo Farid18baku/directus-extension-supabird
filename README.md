@@ -23,7 +23,7 @@ Posts can go to X, LinkedIn, Threads, Bluesky, Instagram, TikTok and Facebook Pa
 
 ## You need
 
-- A SupaBird account on a Pro plan or trial (without one the API answers `402 plan_required`): https://supabird.io
+- A SupaBird account. SupaBird is a paid app with a free trial; there is no free plan. Without a plan or trial the API answers `402 plan_required`: https://supabird.io
 - A SupaBird API key: in SupaBird open **Profile → API & Apps** and create a key (starts with `sb_live_`, shown once).
 - Directus 11 or 12 (tested on 11.17.4 and 12.7.0). The extension runs in Directus's extension sandbox and may only call `https://api.supabird.io`.
 
